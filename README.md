@@ -1,8 +1,8 @@
 # BookEase
-由于EasyX是调用Windows的图形库, 故仅Windows端可编译和运行  
+> 由于 EasyX 是调用 Windows 的图形库, 故仅 Windows 端可编译和运行  
 
 
-该项目已改为C++版, 原C语言版在[此处](https://github.com/Flmpx/BookEase/tree/b7d746571cc74b304fe7e75661ff7a69986d5f41)
+该项目已改为C++版, 原C语言版在[此处](https://github.com/Flmpx/BookEase/tree/b7d746571cc74b304fe7e75661ff7a69986d5f41)  
 
 
 ## 程序运行流程图
@@ -110,24 +110,19 @@ flowchart TD
 git clone https://github.com/Flmpx/BookEase.git # 如果配置了ssh, 可用使用 git@github.com:Flmpx/BookEase.git
 ```
 
-### 新建并切换到build目录  
-```shell
-mkdir build
-cd build
-```
+### 使用 `CMake` 进行构建  
 
-### 使用cmake进行构建  
-由于EasyX的静态库和相关的头文件在该项目中, 故CMake的构建过程只会拉取flJson仓库  
-注意要使用MinGW的相关构建工具  
+> 这里使用 `MinGW` 构建来举例子, 如果你使用 `Ninja` 也是可以的, 或者直接不写这个选项, 使用默认的  
+
 ```shell
-cmake -G "MinGW Makefiles" ..    # 如果要使用ssh来拉取BookEase的依赖库, 开启选项 BOOKEASE_USE_SSH_FOR_GIT
+cmake -B build -S . -G "MinGW Makefiles" ..    # 如果要使用ssh来拉取BookEase的依赖库, 开启选项 BOOKEASE_USE_SSH_FOR_GIT
 ```
 
 
 ### 构建可执行文件
-使用MinGW的mingw32-make来执行而不是make  
+
 ```shell
-mingw32-make
+cmake --build build
 ```
 
 ### 大功告成
