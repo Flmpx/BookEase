@@ -163,7 +163,6 @@ namespace BK {
                     objGet(book->isbn, obj, "isbn");
                     objGet(book->author, obj, "author");
                     objGet(book->press, obj, "press");
-                    objGet(book->other, obj, "other");
                 }
                 
                 /* 将书籍中的内容输出到对象中 */
@@ -184,7 +183,6 @@ namespace BK {
                     objAdd(obj, "isbn", book->isbn);
                     objAdd(obj, "author", book->author);
                     objAdd(obj, "press", book->press);
-                    objAdd(obj, "other", book->other);
                 }
 
                 /* 将对象中的内容输入到设置.多书籍界面设置中 */
