@@ -108,6 +108,8 @@ flowchart TD
 ### 首先将仓库克隆下来  
 ```shell
 git clone https://github.com/Flmpx/BookEase.git # 如果配置了ssh, 可用使用 git@github.com:Flmpx/BookEase.git
+
+cd BookEase
 ```
 
 ### 使用 `CMake` 进行构建  
@@ -115,7 +117,7 @@ git clone https://github.com/Flmpx/BookEase.git # 如果配置了ssh, 可用使用 git@gi
 > 这里使用 `MinGW` 构建来举例子, 如果你使用 `Ninja` 也是可以的, 或者直接不写这个选项, 使用默认的  
 
 ```shell
-cmake -B build -S . -G "MinGW Makefiles" ..    # 如果要使用ssh来拉取BookEase的依赖库, 开启选项 BOOKEASE_USE_SSH_FOR_GIT
+cmake -B build -S . -G "MinGW Makefiles" 
 ```
 
 
@@ -128,6 +130,20 @@ cmake --build build
 ### 大功告成
 
 切换到 `bin/` 目录, 你会看到 `BookEase.exe` 可执行文件, 运行它!  
+
+### 其他
+
+若要使用 `ssh` 来拉取该项目所依赖的库, 在配置和构建之前, 输入下面的 `git` 命令  
+
+```bash
+git config --global url."git@github.com:".insteadOf "https://github.com/"
+```
+
+若要去除, 输入下面的命令  
+
+```bash
+git config --global --unset url."git@github.com:".insteadOf
+```
 
 
 ## 依赖的项目

@@ -9,20 +9,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-option(BOOKEASE_USE_SSH_FOR_GIT OFF)
-
-if(BOOKEASE_USE_SSH_FOR_GIT)
-    set(FLJONS_USE_SSH_FOR_GIT ON CACHE BOOL "" FORCE)
-    set(BOOKEASE_DEPEND_LINK "git@github.com:Flmpx/flJson.git")
-else()
-    set(BOOKEASE_DEPEND_LINK "https://github.com/Flmpx/flJson.git")    
-endif()
-
 # 使用flJson作为Json解析器
 include(FetchContent)
 FetchContent_Declare(
     flJson
-    GIT_REPOSITORY ${BOOKEASE_DEPEND_LINK}
+    GIT_REPOSITORY https://github.com/Flmpx/flJson.git
     GIT_TAG v0.2.1
 )
 FetchContent_MakeAvailable(flJson)
